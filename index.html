@@ -231,7 +231,51 @@
             object-fit: contain;
         }
 
+        .qris-modal-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            max-width: 280px;
+        }
+
+        #btn-share-wa {
+            width: 100%;
+            padding: 14px 24px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 25px;
+            background-color: #25D366;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: opacity 0.15s, transform 0.1s;
+        }
+
+        #btn-share-wa:active {
+            transform: scale(0.98);
+        }
+
+        #btn-share-wa:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        #qris-share-status {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #ccc;
+            min-height: 1.2em;
+            text-align: center;
+        }
+
         #close-modal {
+            width: 100%;
             padding: 15px 40px;
             font-size: 1.2rem;
             font-weight: bold;
@@ -477,11 +521,20 @@
         <div id="qris-amount">Rp 0</div>
         <div id="qris-image-container">
             <!-- GANTI src INI DENGAN PATH / URL GAMBAR QRIS ASLI NANTINYA -->
-            <img id="qris-image"
+            <img id="qris-image" crossorigin="anonymous"
                 src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yMCAyMGg1MHY1MEgyMHptMTAgMTBoMzB2MzBIMzB6TTEzMCAyMGg1MHY1MGgtNTB6bTEwIDEwaDMwdjMwSDE0MHpNMjAgMTMwaDUwdjUwSDIwem0xMCAxMGgzMHYzMEgzMHpNODAgMjBoNDB2MjBMODB6TTkwIDUwaDMwdjIwSDkwek04MCA5MGg0MHY0MEg4MHptMTAgMTBoMjB2MjBIMTB6TTEzMCA5MGg1MHYyMGgtNTB6TTEzMCAxMzBoMjB2MjBoLTIwek0xNjAgMTUwaDIwdjIwaC0yMHpNMzAgOTBoMzB2MjBIMzB6IiBmaWxsPSIjMDAwIi8+PHRleHQgeD0iMTAwIiB5PSIxMDUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMzMzIj5HQU1CQVIgUVJJUzwvdGV4dD48dGV4dCB4PSIxMDAiIHk9IjEyMCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMzMzMiPkxBTVBJUktBTjwvdGV4dD48L3N2Zz4="
                 alt="QRIS Code">
         </div>
-        <button id="close-modal" onclick="hideQRIS()">Tutup</button>
+        <div class="qris-modal-actions">
+            <button id="btn-share-wa" type="button" onclick="shareQRISWhatsApp()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.18h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.41c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.26-8.22 8.26zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.04-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.17-.48-.29z"/>
+                </svg>
+                <span>Bagikan ke WhatsApp</span>
+            </button>
+            <button id="close-modal" onclick="hideQRIS()">Tutup</button>
+        </div>
+        <div id="qris-share-status" aria-live="polite"></div>
     </div>
 
     <!-- Modal Histori Kalkulasi -->
@@ -710,7 +763,7 @@
         }
 
         function generateQRISDinamis(nominal) {
-            let qrisStatis = "00020101021126650013ID.CO.BCA.WWW011893600014000281005202150008850028100520303UMI51440014ID.CO.QRIS.WWW0215ID10253738323320303UMI5204581453033605802ID5912JAJANAN RATU6006MALANG61056513762070703A0163043788";
+            let qrisStatis = "00020101021126610014COM.GO-JEK.WWW01189360091434174610260210G4174610260303UMI51440014ID.CO.QRIS.WWW0215ID10265665745660303UMI5204472253033605802ID5914Fun Djava Trip6006MALANG61056514762070703A0163044F05";
             let qrisTanpaCrc = qrisStatis.slice(0, -4);
             let qrisDinamis = qrisTanpaCrc.replace("010211", "010212");
 
@@ -739,6 +792,9 @@
             return qrisDinamis + crcHex;
         }
 
+        let currentQrisAmount = 0;
+        let currentQrisUrl = '';
+
         function showQRIS() {
             if (isError) return;
 
@@ -750,18 +806,114 @@
             if (isNaN(finalValue)) finalValue = 0;
 
             let totalToPay = finalValue * 1000;
+            currentQrisAmount = totalToPay;
 
             qrisAmountEl.innerText = formatRupiah(totalToPay);
 
             const qrisImageEl = document.getElementById('qris-image');
+            const shareStatusEl = document.getElementById('qris-share-status');
+            if (shareStatusEl) shareStatusEl.innerText = '';
 
             // Hitung QRIS dinamis secara offline di client-side!
             let qrisFinal = generateQRISDinamis(totalToPay);
             let qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(qrisFinal);
+            currentQrisUrl = qrUrl;
 
             qrisImageEl.src = qrUrl;
 
             modal.classList.add('show');
+        }
+
+        async function buildQrisCardBlob(qrUrl, nominal) {
+            const response = await fetch(qrUrl);
+            if (!response.ok) throw new Error('Gagal memuat gambar QRIS');
+            const qrBlob = await response.blob();
+            const qrBitmap = await createImageBitmap(qrBlob);
+
+            const canvas = document.createElement('canvas');
+            const width = 540;
+            const height = 700;
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#111111';
+            ctx.font = 'bold 30px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText('Fun Djava Trip', width / 2, 70);
+
+            ctx.fillStyle = '#555555';
+            ctx.font = '18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText('NMID: ID1026566574566', width / 2, 102);
+
+            ctx.fillStyle = '#FF9F0A';
+            ctx.font = 'bold 42px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText(formatRupiah(nominal), width / 2, 165);
+
+            const qrSize = 380;
+            const qrX = (width - qrSize) / 2;
+            const qrY = 200;
+            ctx.drawImage(qrBitmap, qrX, qrY, qrSize, qrSize);
+
+            ctx.fillStyle = '#666666';
+            ctx.font = '18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+            ctx.fillText('Scan QRIS untuk membayar', width / 2, 625);
+
+            return new Promise((resolve, reject) => {
+                canvas.toBlob(blob => {
+                    if (blob) resolve(blob);
+                    else reject(new Error('Gagal membuat file gambar'));
+                }, 'image/png');
+            });
+        }
+
+        async function shareQRISWhatsApp() {
+            if (!currentQrisUrl) return;
+
+            const shareBtn = document.getElementById('btn-share-wa');
+            const shareStatusEl = document.getElementById('qris-share-status');
+            const nominalText = formatRupiah(currentQrisAmount);
+            const caption = `Silakan scan QRIS Fun Djava Trip untuk pembayaran sebesar ${nominalText}.`;
+            const fileName = `qris-${Math.round(currentQrisAmount)}.png`;
+
+            shareBtn.disabled = true;
+            shareStatusEl.innerText = 'Menyiapkan gambar...';
+
+            try {
+                const blob = await buildQrisCardBlob(currentQrisUrl, currentQrisAmount);
+                const file = new File([blob], fileName, { type: 'image/png' });
+
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    shareStatusEl.innerText = '';
+                    await navigator.share({
+                        files: [file],
+                        title: `QRIS ${nominalText}`,
+                        text: caption
+                    });
+                } else {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = fileName;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    shareStatusEl.innerText = 'Gambar diunduh — lampirkan di WhatsApp.';
+                }
+            } catch (err) {
+                if (err && err.name === 'AbortError') {
+                    shareStatusEl.innerText = '';
+                } else {
+                    shareStatusEl.innerText = 'Gagal menyiapkan gambar QRIS.';
+                    console.error(err);
+                }
+            } finally {
+                shareBtn.disabled = false;
+            }
         }
 
         function hideQRIS() {
